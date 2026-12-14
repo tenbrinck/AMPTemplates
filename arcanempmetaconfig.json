@@ -1,0 +1,8 @@
+[
+  {
+    "ConfigFile": "server.json",
+    "AutoMap": true,
+    "Importable": false,
+    "ConfigType": "json"
+  }
+]

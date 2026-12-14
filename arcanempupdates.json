@@ -1,0 +1,10 @@
+[
+  {
+    "UpdateStageName": "ArcaneMP – Verzeichnisse, Konfiguration und Rechte",
+    "UpdateSourcePlatform": "Linux",
+    "UpdateSource": "Executable",
+    "UpdateSourceData": "/bin/bash",
+    "UpdateSourceArgs": "-c \"set -eu; umask 077; mkdir -p ./arcanemp/serverfiles; cd ./arcanemp/serverfiles; mkdir -p resources logs data; if [ ! -e server.json ]; then echo ewogICJob3N0IjogIjAuMC4wLjAiLAogICJwb3J0IjogMjcwMTUsCiAgIm1hcCI6ICIiLAogICJtYXhwbGF5ZXJzIjogMzIsCiAgInNlcnZlci10b2tlbiI6ICIiLAogICJtb2QiOiB7CiAgICAiY3Vyc2Vmb3JnZSI6IHsKICAgICAgIm1vZHMiOiBbXQogICAgfQogIH0KfQo= | base64 -d > server.json; fi; if [ -f ArcaneMPServer ]; then chmod u+x ArcaneMPServer; else echo 'Upload server-linux contents here, then run Update again.'; fi\"",
+    "SkipOnFailure": false
+  }
+]

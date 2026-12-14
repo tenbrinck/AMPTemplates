@@ -1,0 +1,53 @@
+[
+  {
+    "DisplayName": "IP",
+    "Category": "ArcaneMP:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "",
+    "Keywords": "",
+    "FieldName": "$ApplicationIPBinding",
+    "InputType": "text",
+    "ParamFieldName": "$.host",
+    "EnumValues": {},
+    "Hidden": true
+  },
+  {
+    "DisplayName": "Port",
+    "Category": "ArcaneMP:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "",
+    "Keywords": "",
+    "FieldName": "$MainGamePort",
+    "InputType": "number",
+    "ParamFieldName": "$.port",
+    "EnumValues": {},
+    "Hidden": true
+  },
+  {
+    "DisplayName": "Spielerlimit",
+    "Category": "ArcaneMP:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "Nach Änderungen neu starten.",
+    "Keywords": "",
+    "FieldName": "$MaxUsers",
+    "InputType": "number",
+    "ParamFieldName": "$.maxplayers",
+    "EnumValues": {},
+    "DefaultValue": "32",
+    "MinValue": "1",
+    "MaxValue": "512"
+  },
+  {
+    "DisplayName": "Server-Token",
+    "Category": "ArcaneMP:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "Description": "Privater MafiaHub-Schlüssel. Leer lassen für Direct Connect ohne Listeneintrag.",
+    "Keywords": "",
+    "FieldName": "ListingToken",
+    "InputType": "password",
+    "ParamFieldName": "$.server-token",
+    "EnumValues": {},
+    "DefaultValue": "",
+    "Required": false
+  }
+]

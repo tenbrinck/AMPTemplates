@@ -1,0 +1,9 @@
+[
+  {
+    "Protocol": "UDP",
+    "Port": "27015",
+    "Name": "Game Port",
+    "Description": "ArcaneMP UDP",
+    "Ref": "MainGamePort"
+  }
+]
