@@ -9,7 +9,8 @@
     "InputType": "text",
     "ParamFieldName": "$.host",
     "EnumValues": {},
-    "Hidden": true
+    "Hidden": true,
+    "ExcludeFromImport": true
   },
   {
     "DisplayName": "Port",
@@ -21,13 +22,14 @@
     "InputType": "number",
     "ParamFieldName": "$.port",
     "EnumValues": {},
-    "Hidden": true
+    "Hidden": true,
+    "ExcludeFromImport": true
   },
   {
     "DisplayName": "Spielerlimit",
     "Category": "ArcaneMP:stadia_controller",
     "Subcategory": "Server:dns:1",
-    "Description": "Nach Änderungen neu starten.",
+    "Description": "Das Startlog zeigt das tatsächliche Limit. Manche Builds begrenzen auf 128, auch wenn AMP 512 zulässt.",
     "Keywords": "",
     "FieldName": "$MaxUsers",
     "InputType": "number",
@@ -49,5 +51,132 @@
     "EnumValues": {},
     "DefaultValue": "",
     "Required": false
+  },
+  {
+    "DisplayName": "Beitrittspasswort",
+    "Category": "ArcaneMP:stadia_controller",
+    "Subcategory": "Server:dns:1",
+    "FieldName": "JoinPassword",
+    "ParamFieldName": "$.password",
+    "InputType": "password",
+    "DefaultValue": "",
+    "Description": "Leer erlaubt freien Zutritt. Maximal 255 Bytes. Der Listeneintrag bleibt bestehen.",
+    "Keywords": "password",
+    "EnumValues": {},
+    "Required": false
+  },
+  {
+    "DisplayName": "Paketschlüssel",
+    "Category": "ArcaneMP:stadia_controller",
+    "Subcategory": "Ressourcen:extension:2",
+    "FieldName": "PackageSecret",
+    "ParamFieldName": "$.package-secret",
+    "InputType": "password",
+    "DefaultValue": "",
+    "Description": "Leer verwendet den Server-Token. Eine Änderung erzwingt einen erneuten Download bei allen Spielern.",
+    "Keywords": "package-secret",
+    "EnumValues": {},
+    "Required": false
+  },
+  {
+    "DisplayName": "Download-URL",
+    "Category": "ArcaneMP:stadia_controller",
+    "Subcategory": "Ressourcen:extension:2",
+    "FieldName": "DownloadURL",
+    "ParamFieldName": "$.download-url",
+    "InputType": "text",
+    "DefaultValue": "",
+    "Description": "Optionaler CDN mit http:// oder https://. Leer lädt direkt vom Server über TCP.",
+    "Keywords": "download-url",
+    "EnumValues": {},
+    "Required": false
+  },
+  {
+    "DisplayName": "Pflichtmods (CurseForge)",
+    "Category": "ArcaneMP:stadia_controller",
+    "Subcategory": "Ressourcen:extension:2",
+    "FieldName": "RequiredMods",
+    "ParamFieldName": "$.mod.curseforge.mods",
+    "InputType": "list",
+    "DefaultValue": "[]",
+    "Description": "Je Eintrag eine numerische Projekt-ID als Text. Keine URLs oder Datei-IDs. Leer bedeutet keine Pflichtmods.",
+    "Keywords": "mod.curseforge.mods",
+    "EnumValues": {},
+    "Special": "array:text"
+  },
+  {
+    "DisplayName": "Automatischer Respawn",
+    "Category": "ArcaneMP:stadia_controller",
+    "Subcategory": "Spielregeln:sports_esports:3",
+    "FieldName": "AutoRespawn",
+    "ParamFieldName": "$.mod.autoRespawn",
+    "InputType": "checkbox",
+    "DefaultValue": "true",
+    "Description": "Nach dem Tod automatisch wieder einsteigen. Beim Abschalten eine eigene Respawn-Logik bereitstellen.",
+    "Keywords": "mod.autoRespawn",
+    "EnumValues": {
+      "True": "true",
+      "False": "false"
+    }
+  },
+  {
+    "DisplayName": "Besenstufe",
+    "Category": "ArcaneMP:stadia_controller",
+    "Subcategory": "Spielregeln:sports_esports:3",
+    "FieldName": "BroomTier",
+    "ParamFieldName": "$.mod.broomUpgradeTier",
+    "InputType": "number",
+    "DefaultValue": "0",
+    "Description": "Anfängliche Ausbaustufe von 0 bis 3.",
+    "Keywords": "mod.broomUpgradeTier",
+    "EnumValues": {},
+    "MinValue": "0",
+    "MaxValue": "3",
+    "MultipleOf": "1"
+  },
+  {
+    "DisplayName": "Fluggeschwindigkeit",
+    "Category": "ArcaneMP:stadia_controller",
+    "Subcategory": "Spielregeln:sports_esports:3",
+    "FieldName": "BroomSpeed",
+    "ParamFieldName": "$.mod.broomSpeedMultiplier",
+    "InputType": "number",
+    "DefaultValue": "1.0",
+    "Description": "Faktor für die Besengeschwindigkeit. 1 entspricht dem Standard.",
+    "Keywords": "mod.broomSpeedMultiplier",
+    "EnumValues": {},
+    "MinValue": "0.25",
+    "MaxValue": "3",
+    "MultipleOf": "0.01"
+  },
+  {
+    "DisplayName": "Ausrüstungswerte",
+    "Category": "ArcaneMP:stadia_controller",
+    "Subcategory": "Spielregeln:sports_esports:3",
+    "FieldName": "GearStats",
+    "ParamFieldName": "$.mod.gearStatMultiplier",
+    "InputType": "number",
+    "DefaultValue": "1.0",
+    "Description": "0 macht Ausrüstungswerte rein kosmetisch. 1 übernimmt die vollen Werte.",
+    "Keywords": "mod.gearStatMultiplier",
+    "EnumValues": {},
+    "MinValue": "0",
+    "MaxValue": "1",
+    "MultipleOf": "0.01"
+  },
+  {
+    "DisplayName": "Ausrüstungsmerkmale",
+    "Category": "ArcaneMP:stadia_controller",
+    "Subcategory": "Spielregeln:sports_esports:3",
+    "FieldName": "GearTraits",
+    "ParamFieldName": "$.mod.gearTraits",
+    "InputType": "checkbox",
+    "DefaultValue": "true",
+    "Description": "Aktiviert die Merkmale der angelegten Ausrüstung.",
+    "Keywords": "mod.gearTraits",
+    "EnumValues": {
+      "True": "true",
+      "False": "false"
+    }
   }
 ]

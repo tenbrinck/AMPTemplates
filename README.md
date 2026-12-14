@@ -1,5 +1,20 @@
-# ArcaneMP für CubeCoders AMP | Linux x86-64
+# ArcaneMP für AMP3 | Version 3
 
+## Bestehende Instanz aktualisieren
+
+1. Server stoppen und server.json sowie die aktuellen AMP-Werte privat sichern. Vor allem Token, Passwort, Paketschlüssel, Mods und Spielerlimit prüfen. Keine echten Serverdateien in Git hochladen.
+2. Im bestehenden Template-Repository nur arcanemp.kvp, arcanempconfig.json, arcanempmetaconfig.json, arcanempupdates.json und arcanempports.json ersetzen. Die eigene manifest.json behalten. Die Vorlagen-ID bleibt gleich.
+3. In AMP die Vorlagen aktualisieren und die neue Version auf die vorhandene Instanz anwenden, sofern angeboten. Das normale Spielserver-Update allein aktualisiert keine Vorlage. Fehlen die neuen Felder, noch nicht starten. Keine Instanz löschen.
+4. Unter ArcaneMP die Werte mit der Sicherung vergleichen. Falls verfügbar aus server.json importieren, sonst manuell übernehmen. Importable ist aktiviert, automatische Übernahme ist nicht garantiert. IP und Port bleiben bei AMP. Für AETHERIS den bisherigen Wert 512 prüfen. Die aktuelle Dokumentation nennt 128 als effektive Obergrenze, entscheidend ist das Startlog des installierten Builds.
+5. Beitrittspasswort setzen und speichern. Nach Neustart die JSON-Typen und das Startlog kontrollieren. Mit und ohne Passwort testen. Passwörter stehen in server.json im Klartext. Bei Fehlern stoppen, vorige Vorlagenversion und gesicherte Einstellungen wiederherstellen.
+
+Alle dokumentierten veränderbaren server.json-Felder sind zugeordnet. map bleibt reserviert und leer. Das Dashboard verwaltet den Listeneintrag. Foundations unter data/ bleibt unberührt. Spielregeln können durch Skripte überschrieben werden. Die neuen Felder wurden nicht live in AMP3 getestet.
+
+Referenz https://docs.arcane.mp/guides/hosting-a-server/run-a-server/ → Server configuration
+
+## Neue Instanz
+
+Bestehende Instanzen nach dem Aktualisieren der Quelle auf TCP und UDP am selben Port prüfen. Für den Download ist TCP erforderlich. Von außen mit curl.exe http://SERVER-IP:27015/ testen. Eine JSON-Antwort bestätigt die HTTP-Erreichbarkeit.
 Inoffizielles Generic-Template für den privaten, nicht kommerziellen Betrieb. Keine Serverdateien, Zugangsdaten oder Clientdateien enthalten. Die AMP3-Integration wurde nicht live getestet. Plane zuerst eine separate Testinstanz ein.
 
 ## 1. Template als Git-Quelle vorbereiten
@@ -25,8 +40,8 @@ CubeCoders nennt AMP2-Templates als kompatibel mit AMP3. Verfügbarkeit und Men�
 2. Im Panel „Update“ ausführen. Das legt unter arcanemp/serverfiles die Ordner resources, data und logs sowie eine anfängliche server.json an. Der Dateimanager kann direkt in serverfiles beginnen. Eine Meldung zum fehlenden Upload ist beim ersten Durchlauf normal.
 3. Das zum Client passende Release aus dem offiziellen Discord-Kanal #builds beziehen. Versionsnummer und Kanal müssen übereinstimmen. Das ZIP lokal entpacken. Nur den vollständigen Inhalt von server-linux/ über den Dateimanager oder SFTP in das Verzeichnis mit server.json übertragen. Vorhandene server.json, data, logs und eigene resources erhalten. Keine zusätzliche Ordnerebene anlegen. Bibliotheken und symbolische Links des Releases erhalten.
 4. Neben server.json müssen ArcaneMPServer und die mitgelieferte libnode.so liegen. Ältere Pakete mit HogwartsMPServer als Dateinamen sind nicht Ziel dieser Vorlage. Erneut „Update“ ausführen. Das setzt das Ausführungsrecht für den Dateieigentümer. Der Server läuft unter dem Instanzbenutzer.
-5. In AMP die Bind-Adresse (normalerweise 0.0.0.0), den zugewiesenen UDP-Port und das Spielerlimit (Vorgabe 32, maximal 512) kontrollieren. Für den ersten Test das Token leer lassen. Den zugewiesenen UDP-Port in Firewall und ggf. NAT zum Server freigeben. Vorgabe ist 27015. Bei Portumsetzung für Direct Connect den externen Port verwenden. Ein gewöhnlicher HTTP-Reverse-Proxy reicht für UDP nicht aus.
-6. Starten. Im Dateimanager server.json mit server.example.json vergleichen. port und maxplayers müssen Zahlen sein, map muss leer bleiben. AMP verwaltet host, port, maxplayers und server-token. Mods unter mod.curseforge.mods direkt in der gestoppten Instanz pflegen und nach dem Start kontrollieren. Falls AMP Werte falsch schreibt, stoppen und das JSON-Mapping prüfen.
+5. In AMP die Bind-Adresse (normalerweise 0.0.0.0), den zugewiesenen Spielport und das Spielerlimit (Vorgabe 32, maximal 512) kontrollieren. Für den ersten Test das Token leer lassen. Den zugewiesenen Spielport für TCP und UDP in Firewall und ggf. NAT zum Server freigeben. Vorgabe ist 27015. Bei Portumsetzung für Direct Connect den externen Port verwenden. Ein gewöhnlicher HTTP-Reverse-Proxy reicht für UDP nicht aus.
+6. Starten. Im Dateimanager server.json mit server.example.json vergleichen. port und maxplayers müssen Zahlen sein, map muss leer bleiben. Mods und Spielregeln in AMP pflegen und nach dem Start kontrollieren. Falls AMP Werte falsch schreibt, stoppen und das JSON-Mapping prüfen.
 7. logs/hogwarts-mp.log öffnen und mit passendem Client per Direct Connect über öffentliche IP und Port testen. „Immediate“ zeigt nur den Prozessstart an. Bei leerem Token ist der Server erreichbar, aber nicht gelistet. Für einen privaten Test den Zugriff per Firewall begrenzen.
 8. Stoppen und neu starten. Auf sauberes Beenden und erhaltene Daten prüfen. Die Vorlage nutzt SIGTERM mit 60 Sekunden Wartezeit. Konsolenausgabe ist lesbar, interaktive Befehle und Spielerzählung sind nicht eingerichtet.
 
@@ -43,7 +58,7 @@ Die hmp-Ordner aus dem Release direkt unter resources/ ablegen, etwa resources/h
 - Startdatei fehlt → Verzeichnis und Großschreibung kontrollieren. Bei Bedarf im Serverordner als Instanzbenutzer chmod u+x ArcaneMPServer ausführen.
 - libnode.so fehlt → vollständigen Linux-Ordner derselben Version prüfen. Das Template setzt LD_LIBRARY_PATH auf das Serververzeichnis.
 - server.json fehlt → server.example.json als server.json in den Serverordner kopieren und Port prüfen.
-- Keine Verbindung → zuerst den ersten Fehler im Log prüfen, danach UDP-Zuweisung, Firewall, NAT und Clientversion.
+- Keine Verbindung → zuerst den ersten Fehler im Log prüfen, danach TCP- und UDP-Zuweisung, Firewall, NAT und Clientversion.
 - Ein automatischer Download, Foundation-Migrationen und Backup-Zeitpläne sind nicht Bestandteil des Templates. Backups in AMP und Datenbank-Dumps separat einrichten.
 
 ## Referenzen

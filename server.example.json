@@ -7,6 +7,14 @@
   "mod": {
     "curseforge": {
       "mods": []
-    }
-  }
+    },
+    "autoRespawn": true,
+    "broomUpgradeTier": 0,
+    "broomSpeedMultiplier": 1.0,
+    "gearStatMultiplier": 1.0,
+    "gearTraits": true
+  },
+  "password": "",
+  "package-secret": "",
+  "download-url": ""
 }
