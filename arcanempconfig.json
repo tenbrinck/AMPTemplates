@@ -46,11 +46,14 @@
     "Description": "Privater MafiaHub-Schlüssel. Leer lassen für Direct Connect ohne Listeneintrag.",
     "Keywords": "",
     "FieldName": "ListingToken",
-    "InputType": "password",
+    "InputType": "Password",
     "ParamFieldName": "$.server-token",
     "EnumValues": {},
     "DefaultValue": "",
-    "Required": false
+    "Required": false,
+    "IncludeInCommandLine": false,
+    "SkipIfEmpty": false,
+    "IsFlagArgument": false
   },
   {
     "DisplayName": "Beitrittspasswort",
@@ -58,12 +61,15 @@
     "Subcategory": "Server:dns:1",
     "FieldName": "JoinPassword",
     "ParamFieldName": "$.password",
-    "InputType": "password",
+    "InputType": "Password",
     "DefaultValue": "",
     "Description": "Leer erlaubt freien Zutritt. Maximal 255 Bytes. Der Listeneintrag bleibt bestehen.",
     "Keywords": "password",
     "EnumValues": {},
-    "Required": false
+    "Required": false,
+    "IncludeInCommandLine": false,
+    "SkipIfEmpty": false,
+    "IsFlagArgument": false
   },
   {
     "DisplayName": "Paketschlüssel",
@@ -71,12 +77,15 @@
     "Subcategory": "Ressourcen:extension:2",
     "FieldName": "PackageSecret",
     "ParamFieldName": "$.package-secret",
-    "InputType": "password",
+    "InputType": "Password",
     "DefaultValue": "",
     "Description": "Leer verwendet den Server-Token. Eine Änderung erzwingt einen erneuten Download bei allen Spielern.",
     "Keywords": "package-secret",
     "EnumValues": {},
-    "Required": false
+    "Required": false,
+    "IncludeInCommandLine": false,
+    "SkipIfEmpty": false,
+    "IsFlagArgument": false
   },
   {
     "DisplayName": "Download-URL",

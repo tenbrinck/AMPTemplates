@@ -1,4 +1,10 @@
-# ArcaneMP für AMP3 | Version 3
+# Version 4 – Upgrade von Version 3
+
+Server stoppen. server.json außerhalb des Repositorys sichern. Im Template-Repository arcanemp.kvp, arcanempconfig.json und arcanempupdates.json ersetzen. Eigene manifest.json behalten. Vorlagen neu laden und Version 4 auf die Instanz anwenden. Bei gestoppter Instanz „Update“ ausführen. Die Update-Routine nutzt optional Python 3, um fehlende Schlüssel in vorhandenen Dateien zu ergänzen. Ohne Python 3 den Schlüssel "password" auf oberster Ebene selbst ergänzen. Das Update setzt kein echtes Passwort.
+
+In AMP das Beitrittspasswort neu eingeben, speichern und vollständig starten. AMP kann beim Start Werte aus dem Panel über vorhandene Dateieinträge schreiben. Token und Slots vorher prüfen. Im Startlog auf Password: none achten. Bei fehlendem Schutz wieder stoppen. Die Port-API muss password_required=true liefern. Beitritt ohne Passwort und mit richtigem Passwort separat testen. Die lokale Migration wurde getestet, das Schreiben durch AMP3 ist unbestätigt.
+
+# ArcaneMP für AMP3 | Version 4
 
 ## Bestehende Instanz aktualisieren
 
